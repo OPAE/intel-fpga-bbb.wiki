@@ -18,6 +18,10 @@ A set of slides containing an overview of the CCI-P interface and describing the
  
 These building blocks are implemented in SystemVerilog RTL and C or C++.
 
+# [[Installation]] #
+
+Some building blocks, such as the clock crossing shim, are pure hardware. Others, like MPF, include software that interacts with hardware. The [[installation guide|Installation]] covers compilation and installation of software libraries and the recommended mechanism for including BBB RTL in projects.
+
 # [[Tutorial]] #
 
 A tutorial on CCI-P and Basic Building Blocks (BBB) is in the top-level samples directory.
