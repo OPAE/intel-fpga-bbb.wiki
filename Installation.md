@@ -36,3 +36,13 @@ Use a relative include (-F) to import a building block's sources for simulation 
     -F $FPGA_BBB_CCI_SRC/BBB_ccip_async/hw/sim/ccip_async_sim_addenda.txt
 
 The [[02_hello_world_mpf|https://github.com/OPAE/intel-fpga-bbb/tree/master/samples/tutorial/02_hello_world_mpf]] tutorial, included in the BBB repository, uses this mechanism. It includes a script for configuring ASE and a hierarchy of simulator include files to specify SystemVerilog sources. The overall structure is described in the tutorial [[README|https://github.com/OPAE/intel-fpga-bbb/blob/master/samples/tutorial/README]] file.
+
+### Quartus Synthesis ###
+
+Each building block provides a _qsf_ file in _hw/par_ that imports both sources and timing constraints into Quartus. Include these _qsf_ files during synthesis, placement and routing phases. The mechanism is similar to the recommendation for simulation:
+
+    ## Import MPF and async FIFO libraries
+    source $::env(FPGA_BBB_CCI_SRC)/BBB_cci_mpf/hw/par/qsf_cci_mpf_PAR_files.qsf
+    source $::env(FPGA_BBB_CCI_SRC)/BBB_ccip_async/hw/par/ccip_async_addenda.qsf
+
+The [[03_linked_list|https://github.com/OPAE/intel-fpga-bbb/tree/master/samples/tutorial/03_linked_list]] tutorial describes one method of defining a build environment that imports BBBs.
