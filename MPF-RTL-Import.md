@@ -1,16 +1,20 @@
 # Importing MPF Into a Project #
 
-MPF provides files containing rules for importing its sources and constraints into both ASE for simulation and Quartus for synthesis.
-
-While not required, adopting the convention that the 
+MPF follows the [[general BBB convention|https://github.com/OPAE/intel-fpga-bbb/wiki/Installation#hardware]] for importing hardware sources and timing constraints.
 
 ## Simulation ##
 
-Include [[BBB_cci_mpf/hw/sim/cci_mpf_sim_addenda.txt|https://github.com/OPAE/intel-fpga-bbb/blob/master/BBB_cci_mpf/hw/sim/cci_mpf_sim_addenda.txt]] using relative includes (-F).
+Include [[BBB_cci_mpf/hw/sim/cci_mpf_sim_addenda.txt|https://github.com/OPAE/intel-fpga-bbb/blob/master/BBB_cci_mpf/hw/sim/cci_mpf_sim_addenda.txt]] using relative includes (-F):
+
+    ## Include MPF
+    -F $FPGA_BBB_CCI_SRC/BBB_cci_mpf/hw/sim/cci_mpf_sim_addenda.txt
 
 ## Synthesis ##
 
-Include [[BBB_cci_mpf/hw/par/qsf_cci_mpf_PAR_files.qsf|https://github.com/OPAE/intel-fpga-bbb/blob/master/BBB_cci_mpf/hw/par/qsf_cci_mpf_PAR_files.qsf]].
+Include [[BBB_cci_mpf/hw/par/qsf_cci_mpf_PAR_files.qsf|https://github.com/OPAE/intel-fpga-bbb/blob/master/BBB_cci_mpf/hw/par/qsf_cci_mpf_PAR_files.qsf]]:
+
+    ## Include MPF
+    source $::env(FPGA_BBB_CCI_SRC)/BBB_cci_mpf/hw/par/qsf_cci_mpf_PAR_files.qsf
 
 ## Example ##
 
