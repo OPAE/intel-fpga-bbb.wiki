@@ -21,11 +21,22 @@ By default, the BBBs will be installed into /usr/local and integrated into the O
 
 ## Hardware ##
 
-Start by defining the environment variable FPGA_BBB_CCI_SRC with the full path of the intel-fpga-bbb directory created in the _git clone_ step above. By convention, synthesis scripts import building blocks through this variable.
+Start by defining the environment variable FPGA\_BBB\_CCI\_SRC with the full path of the intel-fpga-bbb directory created in the _git clone_ step above. By convention, synthesis scripts import building blocks through this variable.
 
 The hardware (_hw_) tree of each building block contains three directories: _rtl_, _sim_ and _par_. Source code is in the _rtl_ directory. The _sim_ and _par_ directories contain rules for important source and timing constraints into ASE (_sim_) and Quartus (_par_).
 
-### Simulation ###
+### Synthesis and Simulation – Recommended Method ###
+
+OPAE provides scripts for constructing synthesis and simulation compilation environments from a single source specification. These scripts, _afu\_synth\_setup_ and _afu\_sim\_setup_, are described in the first step of the [[tutorial|https://github.com/OPAE/intel-fpga-bbb/tree/master/samples/tutorial/01_hello_world]]. Both scripts invoke another script, _rtl\_src\_config_, to build synthesis and simulator configuration files. Recent BBBs provide a file that can be included by AFU _rtl\_src\_config_ source specifications. For example:
+
+    # Include MPF
+    C:${FPGA_BBB_CCI_SRC}/BBB_cci_mpf/hw/rtl/cci_mpf_sources.txt
+
+### Legacy Simulation and Synthesis Configuration ###
+
+BBBs also provide simulation and synthesis-specific source lists. Using these files is typically less convenient than the _rtl\_src\_config_ method, but is functionally equivalent. The _rtl\_src\_config_ specification is typically implemented by including these simulation and synthesis-specific source lists.
+
+#### Legacy Simulation Configuration ####
 
 Use a relative include (-F) to import a building block's sources for simulation in ASE. For example:
 
@@ -35,14 +46,10 @@ Use a relative include (-F) to import a building block's sources for simulation 
     # Include clock crossing FIFO
     -F $FPGA_BBB_CCI_SRC/BBB_ccip_async/hw/sim/ccip_async_sim_addenda.txt
 
-The [[02_hello_world_mpf|https://github.com/OPAE/intel-fpga-bbb/tree/master/samples/tutorial/02_hello_world_mpf]] tutorial, included in the BBB repository, uses this mechanism. It includes a script for configuring ASE and a hierarchy of simulator include files to specify SystemVerilog sources. The overall structure is described in the tutorial [[README|https://github.com/OPAE/intel-fpga-bbb/blob/master/samples/tutorial/README]] file.
-
-### Quartus Synthesis ###
+#### Legacy Quartus Synthesis Configuration ####
 
 Each building block provides a _qsf_ file in _hw/par_ that imports both sources and timing constraints into Quartus. Include these _qsf_ files during synthesis, placement and routing phases. The mechanism is similar to the recommendation for simulation:
 
     ## Import MPF and async FIFO libraries
     source $::env(FPGA_BBB_CCI_SRC)/BBB_cci_mpf/hw/par/qsf_cci_mpf_PAR_files.qsf
     source $::env(FPGA_BBB_CCI_SRC)/BBB_ccip_async/hw/par/ccip_async_addenda.qsf
-
-The [[03_linked_list|https://github.com/OPAE/intel-fpga-bbb/tree/master/samples/tutorial/03_linked_list]] tutorial describes one method of defining a build environment that imports BBBs.
